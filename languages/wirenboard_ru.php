@@ -10,6 +10,8 @@ $dictionary = array(
 	'WIRENBOARD_LOG_PATH' => 'Путь: %s',
 	'WIRENBOARD_LOG_SUBSCRIBING' => 'Подписка на: %s',
 	'WIRENBOARD_LOG_NO_DEVICES' => 'Нет подключённых устройств',
+	'WIRENBOARD_META_DATA' => 'Метаданные',
+	'WIRENBOARD_READ_ONLY' => 'только чтение',
 );
 
 foreach ($dictionary as $key => $value) {
