@@ -29,6 +29,17 @@ class wirenboard extends module
     }
 
     /**
+     * Localized module text with English fallback
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $name = 'LANG_' . $key;
+        return defined($name) ? constant($name) : $default;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -230,7 +241,7 @@ class wirenboard extends module
         $mqtt_client = new Bluerhinos\phpMQTT($host, $port, $client_name . ' Write');
 
         if (!$mqtt_client->connect(true, NULL, $username, $password)) {
-            DebMes("Failed to connect to $host:$port ($username/$password);",'wirenboard');
+            DebMes(sprintf($this->t('WIRENBOARD_LOG_CONNECT_FAILED', 'Failed to connect to %s:%s (%s/%s);'), $host, $port, $username, $password), 'wirenboard');
             return 0;
         }
 

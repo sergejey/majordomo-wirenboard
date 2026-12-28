@@ -15,6 +15,13 @@ set_time_limit(0);
 
 include_once(ROOT . "3rdparty/phpmqtt/phpMQTT.php");
 include_once(DIR_MODULES . "wirenboard/wirenboard.class.php");
+$wirenboard_lang = defined('SETTINGS_SITE_LANGUAGE') ? SETTINGS_SITE_LANGUAGE : '';
+if ($wirenboard_lang && file_exists(ROOT . 'languages/wirenboard_' . $wirenboard_lang . '.php')) {
+    include_once(ROOT . 'languages/wirenboard_' . $wirenboard_lang . '.php');
+}
+if (file_exists(ROOT . 'languages/wirenboard_default.php')) {
+    include_once(ROOT . 'languages/wirenboard_default.php');
+}
 
 $wb_module = new wirenboard();
 
@@ -64,14 +71,14 @@ for ($i = 0; $i < $total; $i++) {
 
     $query_list=explode(',', $query);
     $totalq=count($query_list);
-    echo date('H:i:s')." Topics to watch: $query (Total: $total)\n";
+    echo date('H:i:s') . ' ' . sprintf($wb_module->t('WIRENBOARD_LOG_TOPICS_TO_WATCH', 'Topics to watch: %s (Total: %s)'), $query, $total) . "\n";
     for($iq=0;$iq<$totalq;$iq++) {
         $path=trim($query_list[$iq]);
-        echo date('H:i:s')." Path: $path\n";
+        echo date('H:i:s') . ' ' . sprintf($wb_module->t('WIRENBOARD_LOG_PATH', 'Path: %s'), $path) . "\n";
         $topics[$path] = array("qos" => 0, "function" => "procmsg".$devices[$i]['ID']);
     }
     foreach($topics as $k=>$v) {
-        echo date('H:i:s')." Subscribing to: $k  \n";
+        echo date('H:i:s') . ' ' . sprintf($wb_module->t('WIRENBOARD_LOG_SUBSCRIBING', 'Subscribing to: %s'), $k) . "\n";
         $rec=array($k=>$v);
         $mqtt_client->subscribe($rec, 0);
     }
@@ -81,7 +88,7 @@ for ($i = 0; $i < $total; $i++) {
 $latest_set=0;
 
 if (count($mqtts)==0) {
-    echo "No devices connected";exit;
+    echo $wb_module->t('WIRENBOARD_LOG_NO_DEVICES', 'No devices connected');exit;
 }
 
 while(1) {
