@@ -100,7 +100,7 @@
  <div class="controls">
  [#VALUE#]
   [#if DATA_TYPE!=""#](<#LANG_TYPE#>: [#DATA_TYPE#])[#endif#]
-  <br/>Meta-data: [#META_DATA#]
+  <br/><#LANG_WIRENBOARD_META_DATA#>: [#META_DATA#]
  </div>
 </div>
 
@@ -164,7 +164,7 @@
 
  [#if ID!=""#]
  &nbsp;&nbsp;&nbsp;
- <a href="?view_mode=delete_mqtt&id=[#ID#]" onClick="return confirm('<#ARE_YOU_SURE#>')" class="btn btn-default" title="<#LANG_DELETE#>"><i class="glyphicon glyphicon-remove"></i> <#LANG_DELETE#></a>
+ <a href="?view_mode=delete_mqtt&id=[#ID#]" onClick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-default" title="<#LANG_DELETE#>"><i class="glyphicon glyphicon-remove"></i> <#LANG_DELETE#></a>
  [#endif#]
 
 <input type="hidden" name="id" value="<#ID#>">

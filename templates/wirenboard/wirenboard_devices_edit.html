@@ -56,7 +56,7 @@
 <!-- MQTT_QUERY (varchar) -->
 <div class="form-group[#if ERR_MQTT_QUERY#] has-error[#endif#]">
  <label for="mqtt_query" class="col-lg-3 control-label">
- MQTT topic:
+ <#LANG_WIRENBOARD_MQTT_TOPIC#>:
  </label>
  <div class="col-lg-9"><input id="mqtt_query" name="mqtt_query" value="[#MQTT_QUERY#][#if MQTT_QUERY=""#]/#[#endif#]" type="text" class="form-control"></div>
 </div>
